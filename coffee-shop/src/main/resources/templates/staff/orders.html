@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Staff - Active orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: staffNav}"></nav>
+
+<main class="container">
+    <h1>Active orders</h1>
+    <p class="muted" th:if="${#lists.isEmpty(orders)}">No active orders. Good job!</p>
+
+    <!-- one card for every order that is NEW, PREPARING or READY -->
+    <div class="card" th:each="o : ${orders}">
+        <h2>
+            <span th:text="'Order #' + ${o.id}">Order #1</span>
+            <span class="badge" th:classappend="${o.status}" th:text="${o.status}">NEW</span>
+        </h2>
+        <p>
+            <b th:text="${o.customerName}">Aika</b> ·
+            <span th:text="${o.phone}">+996...</span> ·
+            <span th:text="${#temporals.format(o.createdAt, 'HH:mm')}">10:00</span>
+        </p>
+        <ul>
+            <li th:each="line : ${o.items}" th:text="${line}">Latte x1</li>
+        </ul>
+        <p class="total" th:text="'Total: $' + ${#numbers.formatDecimal(o.total, 1, 'NONE', 2, 'POINT')}">Total</p>
+
+        <!-- a button for every allowed next status -->
+        <div class="actions">
+            <form th:each="s : ${o.status.nextStatuses()}"
+                  th:action="@{/staff/orders/{id}/status(id=${o.id})}" method="post">
+                <input type="hidden" name="status" th:value="${s}">
+                <button type="submit" th:classappend="${s.name() == 'CANCELLED'} ? 'danger'"
+                        th:text="'→ ' + ${s}">→ PREPARING</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>

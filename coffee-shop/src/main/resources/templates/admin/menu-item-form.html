@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Menu item')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1 th:text="${item.id == null} ? 'Add menu item' : 'Edit menu item'">Menu item</h1>
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+
+    <div class="card">
+        <!-- enctype="multipart/form-data" is needed to send a file -->
+        <form th:action="@{/admin/menu-items/save}" th:object="${item}" method="post"
+              enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
+            <!-- keeps the old photo if no new file is chosen -->
+            <input type="hidden" th:field="*{imageUrl}">
+            <label>Name
+                <input type="text" th:field="*{name}" maxlength="100" required>
+            </label>
+            <label>Description
+                <input type="text" th:field="*{description}" maxlength="255">
+            </label>
+            <label>Price ($)
+                <input type="number" th:field="*{price}" step="0.01" min="0.01" required>
+            </label>
+            <!-- drop-down with all categories (item belongs to one category) -->
+            <label>Category
+                <select th:field="*{categoryId}" required>
+                    <option value="">-- choose --</option>
+                    <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}">Coffee</option>
+                </select>
+            </label>
+            <label>Photo
+                <img class="photo-preview" th:if="${item.imageUrl}" th:src="@{${item.imageUrl}}" alt="photo">
+                <input type="file" name="photo" accept="image/*">
+            </label>
+            <label class="inline">
+                <input type="checkbox" th:field="*{available}"> Available for ordering
+            </label>
+            <button type="submit">Save</button>
+            <a class="btn secondary" th:href="@{/admin/menu-items}">Cancel</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

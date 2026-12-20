@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Employee')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1 th:text="${employee.id == null} ? 'Add employee' : 'Edit employee'">Employee</h1>
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+
+    <div class="card">
+        <form th:action="@{/admin/employees/save}" th:object="${employee}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <label>Name
+                <input type="text" th:field="*{name}" maxlength="100" required>
+            </label>
+            <label>Surname
+                <input type="text" th:field="*{surname}" maxlength="100" required>
+            </label>
+            <label>Role
+                <select th:field="*{role}" required>
+                    <option value="">-- choose --</option>
+                    <option th:each="r : ${roles}" th:value="${r}" th:text="${r}">Barista</option>
+                </select>
+            </label>
+            <label>Salary ($)
+                <input type="number" th:field="*{salary}" step="0.01" min="0.01" required>
+            </label>
+            <label>Username (for login)
+                <input type="text" th:field="*{username}" maxlength="30" required>
+            </label>
+            <!-- the password is never shown; when editing, empty = keep the old password -->
+            <label>
+                <span th:text="${employee.id == null} ? 'Password (min 6 characters)' : 'New password (leave empty to keep the old one)'">Password</span>
+                <input type="password" name="password" minlength="6" th:required="${employee.id == null}">
+            </label>
+            <button type="submit">Save</button>
+            <a class="btn secondary" th:href="@{/admin/employees}">Cancel</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Orders')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1>Orders</h1>
+
+    <div class="card">
+        <p class="muted" th:if="${#lists.isEmpty(orders)}">No orders yet.</p>
+        <table th:unless="${#lists.isEmpty(orders)}">
+            <thead>
+            <tr><th>#</th><th>Time</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="o : ${orders}">
+                <td th:text="${o.id}">1</td>
+                <td th:text="${#temporals.format(o.createdAt, 'dd.MM HH:mm')}">15.12 10:00</td>
+                <td>
+                    <span th:text="${o.customerName}">Aika</span><br>
+                    <small class="muted" th:text="${o.phone}">+996...</small>
+                </td>
+                <td>
+                    <div th:each="line : ${o.items}" th:text="${line}">Latte x1</div>
+                </td>
+                <td th:text="'$' + ${#numbers.formatDecimal(o.total, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+                <td><span class="badge" th:classappend="${o.status}" th:text="${o.status}">NEW</span></td>
+                <td class="actions">
+                    <a class="btn small" th:href="@{/admin/orders/{id}(id=${o.id})}">Open</a>
+                    <a class="btn small danger" th:href="@{/admin/orders/delete/{id}(id=${o.id})}"
+                       onclick="return confirm('Delete this order?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

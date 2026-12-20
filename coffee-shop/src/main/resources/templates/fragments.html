@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!-- Reusable pieces of pages: inserted with th:replace="~{fragments :: name}" -->
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Coffee Shop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- Top menu for customers -->
+<nav th:fragment="customerNav" class="nav">
+    <a class="brand" th:href="@{/}">☕ Coffee Shop</a>
+    <a th:href="@{/}">Menu</a>
+    <a th:href="@{/track}">Track my order</a>
+    <a class="right" th:href="@{/login}" th:unless="${currentUser}">Staff login</a>
+    <a class="right" th:href="${currentUser.manager} ? @{/admin} : @{/staff}" th:if="${currentUser}">My panel</a>
+</nav>
+
+<!-- Top menu for staff (Barista, Cashier) -->
+<nav th:fragment="staffNav" class="nav staff">
+    <a class="brand" th:href="@{/staff}">☕ Staff</a>
+    <a th:href="@{/staff}">Active orders</a>
+    <a th:href="@{/admin}" th:if="${currentUser != null and currentUser.manager}">Admin panel</a>
+    <span class="right user" th:if="${currentUser}"
+          th:text="${currentUser.name} + ' (' + ${currentUser.role} + ')'">Alice (Barista)</span>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+<!-- Top menu for the admin panel (Manager) -->
+<nav th:fragment="adminNav" class="nav admin">
+    <a class="brand" th:href="@{/admin}">☕ Admin</a>
+    <a th:href="@{/admin}">Dashboard</a>
+    <a th:href="@{/admin/orders}">Orders</a>
+    <a th:href="@{/admin/menu-items}">Menu items</a>
+    <a th:href="@{/admin/categories}">Categories</a>
+    <a th:href="@{/admin/employees}">Employees</a>
+    <a th:href="@{/staff}">Staff panel</a>
+    <span class="right user" th:if="${currentUser}"
+          th:text="${currentUser.name} + ' (' + ${currentUser.role} + ')'">Bob (Manager)</span>
+    <a th:href="@{/logout}">Logout</a>
+</nav>
+
+</body>
+</html>

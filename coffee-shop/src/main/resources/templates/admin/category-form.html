@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Category')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <!-- the same form is used for "add" (id is empty) and "edit" (id is filled) -->
+    <h1 th:text="${category.id == null} ? 'Add category' : 'Edit category'">Category</h1>
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+
+    <div class="card">
+        <form th:action="@{/admin/categories/save}" th:object="${category}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <label>Name
+                <input type="text" th:field="*{name}" maxlength="50" required>
+            </label>
+            <label>Description
+                <input type="text" th:field="*{description}" maxlength="255">
+            </label>
+            <button type="submit">Save</button>
+            <a class="btn secondary" th:href="@{/admin/categories}">Cancel</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

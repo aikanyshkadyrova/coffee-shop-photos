@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Your order')}"></head>
+<body>
+<nav th:replace="~{fragments :: customerNav}"></nav>
+
+<main class="container">
+    <h1 th:text="'Order #' + ${order.id}">Order #1</h1>
+
+    <div class="card">
+        <p class="success" th:if="${order.status.name() == 'NEW'}">
+            Thank you! Your order is accepted. Save the order number to track it.
+        </p>
+        <p>
+            Status: <span class="badge" th:classappend="${order.status}" th:text="${order.status}">NEW</span>
+        </p>
+        <p>
+            Name: <b th:text="${order.customerName}">Aika</b> ·
+            Phone: <span th:text="${order.phone}">+996...</span> ·
+            Time: <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">15.12.2026 10:00</span>
+        </p>
+
+        <table>
+            <thead>
+            <tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="line : ${order.items}">
+                <td th:text="${line.menuItemName}">Latte</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.price, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.subtotal, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="total" th:text="'Total: $' + ${#numbers.formatDecimal(order.total, 1, 'NONE', 2, 'POINT')}">Total: $5.00</p>
+
+        <!-- the customer can cancel only a NEW order -->
+        <form th:if="${order.status.name() == 'NEW'}"
+              th:action="@{/order/{id}/cancel(id=${order.id})}" method="post"
+              onsubmit="return confirm('Cancel this order?');">
+            <input type="hidden" name="phone" th:value="${order.phone}">
+            <button type="submit" class="danger">Cancel order</button>
+        </form>
+    </div>
+
+    <a class="btn secondary" th:href="@{/}">Back to menu</a>
+</main>
+</body>
+</html>

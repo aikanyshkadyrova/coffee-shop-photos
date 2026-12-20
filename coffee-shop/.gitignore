@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+out/
+build/
+.gradle/
+
+# uploaded photos
+uploads/

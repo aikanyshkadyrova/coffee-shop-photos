@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<nav th:replace="~{fragments :: customerNav}"></nav>
+
+<!-- Shown by GlobalExceptionHandler for NotFoundException and ValidationException -->
+<main class="container">
+    <div class="card">
+        <h1 th:text="${title} ?: 'Error'">Error</h1>
+        <p class="error" th:text="${message} ?: 'Something went wrong.'">Message</p>
+        <a class="btn secondary" href="javascript:history.back()">Go back</a>
+        <a class="btn" th:href="@{/}">Home</a>
+    </div>
+</main>
+</body>
+</html>

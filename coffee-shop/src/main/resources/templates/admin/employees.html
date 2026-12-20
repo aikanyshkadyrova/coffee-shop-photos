@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Employees')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1>Employees</h1>
+    <p><a class="btn" th:href="@{/admin/employees/new}">+ Add employee</a></p>
+
+    <div class="card">
+        <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Surname</th><th>Role</th><th>Username</th><th>Salary</th><th>Actions</th></tr></thead>
+            <tbody>
+            <tr th:each="emp : ${employees}">
+                <td th:text="${emp.id}">1</td>
+                <td th:text="${emp.name}">Alice</td>
+                <td th:text="${emp.surname}">Smith</td>
+                <td th:text="${emp.role}">Barista</td>
+                <td th:text="${emp.username}">alice</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(emp.salary, 1, 'NONE', 2, 'POINT')}">$2500.00</td>
+                <td class="actions">
+                    <a class="btn small" th:href="@{/admin/employees/edit/{id}(id=${emp.id})}">Edit</a>
+                    <a class="btn small danger" th:href="@{/admin/employees/delete/{id}(id=${emp.id})}"
+                       onclick="return confirm('Delete this employee?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

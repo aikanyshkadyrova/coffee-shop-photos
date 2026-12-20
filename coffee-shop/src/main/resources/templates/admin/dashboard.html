@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1>Dashboard</h1>
+
+    <div class="stats">
+        <div class="stat"><div class="muted">All orders</div><div class="value" th:text="${totalOrders}">0</div></div>
+        <div class="stat"><div class="muted">New</div><div class="value" th:text="${newOrders}">0</div></div>
+        <div class="stat"><div class="muted">Preparing</div><div class="value" th:text="${preparingOrders}">0</div></div>
+        <div class="stat"><div class="muted">Ready</div><div class="value" th:text="${readyOrders}">0</div></div>
+        <div class="stat"><div class="muted">Revenue (completed)</div>
+            <div class="value" th:text="'$' + ${#numbers.formatDecimal(revenue, 1, 'NONE', 2, 'POINT')}">$0.00</div></div>
+        <div class="stat"><div class="muted">Menu items</div><div class="value" th:text="${menuItemCount}">0</div></div>
+        <div class="stat"><div class="muted">Employees</div><div class="value" th:text="${employeeCount}">0</div></div>
+    </div>
+
+    <div class="card">
+        <h2>Top 3 popular items</h2>
+        <p class="muted" th:if="${#lists.isEmpty(popularItems)}">No orders yet.</p>
+        <table th:unless="${#lists.isEmpty(popularItems)}">
+            <thead><tr><th>Item</th><th>Ordered (pcs)</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${popularItems}">
+                <td th:text="${p.name}">Latte</td>
+                <td th:text="${p.totalQuantity}">5</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a class="btn" th:href="@{/admin/orders}">Go to orders</a>
+</main>
+</body>
+</html>

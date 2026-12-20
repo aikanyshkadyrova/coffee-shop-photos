@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Coffee Shop - Menu')}"></head>
+<body>
+<nav th:replace="~{fragments :: customerNav}"></nav>
+
+<main class="container">
+    <h1>Our menu</h1>
+
+    <!-- error from OrderService (for example: "Choose at least one item.") -->
+    <p class="error" th:if="${error}" th:text="${error}">Error</p>
+
+    <p th:if="${#lists.isEmpty(categories)}" class="muted">The menu is empty right now.</p>
+
+    <!-- One form for the whole order: a quantity field for every item -->
+    <form th:action="@{/order}" method="post">
+
+        <!-- 1:N — every category shows its items -->
+        <section class="card" th:each="category : ${categories}">
+            <h2 th:text="${category.name}">Coffee</h2>
+            <p class="muted" th:text="${category.description}">Description</p>
+            <table>
+                <thead>
+                <tr><th>Item</th><th>Price</th><th>Quantity</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${category.items}">
+                    <td class="item-cell">
+                        <img class="thumb" th:if="${item.imageUrl}" th:src="@{${item.imageUrl}}" th:alt="${item.name}">
+                        <span class="thumb empty" th:unless="${item.imageUrl}">☕</span>
+                        <div>
+                        <b th:text="${item.name}">Latte</b><br>
+                        <small class="muted" th:text="${item.description}">Description</small>
+                        </div>
+                    </td>
+                    <td th:text="'$' + ${#numbers.formatDecimal(item.price, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+                    <!-- field name is qty_<id>, for example qty_3 -->
+                    <td><input class="qty" type="number" min="0" max="20" value="0"
+                               th:name="'qty_' + ${item.id}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="card" th:unless="${#lists.isEmpty(categories)}">
+            <h2>Your details</h2>
+            <label>Name
+                <input type="text" name="customerName" th:value="${customerName}" maxlength="100" required>
+            </label>
+            <label>Phone
+                <input type="tel" name="phone" th:value="${phone}" placeholder="+996700123456" required>
+            </label>
+            <button type="submit">Place order</button>
+        </section>
+    </form>
+</main>
+</body>
+</html>

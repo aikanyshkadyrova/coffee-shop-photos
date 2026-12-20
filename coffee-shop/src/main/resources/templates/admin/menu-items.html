@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Menu items')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1>Menu items</h1>
+    <p><a class="btn" th:href="@{/admin/menu-items/new}">+ Add item</a></p>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Photo</th><th>Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.id}">1</td>
+                <td>
+                    <img class="thumb small" th:if="${item.imageUrl}" th:src="@{${item.imageUrl}}" alt="photo">
+                    <span class="muted" th:unless="${item.imageUrl}">—</span>
+                </td>
+                <td th:text="${item.name}">Latte</td>
+                <td th:text="${item.categoryName}">Coffee</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(item.price, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+                <td th:text="${item.available} ? 'Yes' : 'No'">Yes</td>
+                <td class="actions">
+                    <a class="btn small" th:href="@{/admin/menu-items/edit/{id}(id=${item.id})}">Edit</a>
+                    <a class="btn small danger" th:href="@{/admin/menu-items/delete/{id}(id=${item.id})}"
+                       onclick="return confirm('Delete this item?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

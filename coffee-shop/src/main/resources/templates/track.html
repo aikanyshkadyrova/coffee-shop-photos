@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Track my order')}"></head>
+<body>
+<nav th:replace="~{fragments :: customerNav}"></nav>
+
+<main class="container">
+    <h1>Track my order</h1>
+    <div class="card">
+        <form th:action="@{/track/find}" method="get">
+            <label>Order number
+                <input type="number" name="orderId" min="1" required>
+            </label>
+            <label>Phone (the same as in the order)
+                <input type="tel" name="phone" placeholder="+996700123456" required>
+            </label>
+            <button type="submit">Find order</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

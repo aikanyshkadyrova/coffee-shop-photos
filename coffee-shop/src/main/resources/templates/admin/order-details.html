@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin - Order')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminNav}"></nav>
+
+<main class="container">
+    <h1 th:text="'Order #' + ${order.id}">Order #1</h1>
+
+    <div class="card">
+        <p>
+            Status: <span class="badge" th:classappend="${order.status}" th:text="${order.status}">NEW</span>
+        </p>
+        <p>
+            Customer: <b th:text="${order.customerName}">Aika</b> ·
+            Phone: <span th:text="${order.phone}">+996...</span> ·
+            Time: <span th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}">15.12.2026 10:00</span>
+        </p>
+
+        <table>
+            <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr></thead>
+            <tbody>
+            <tr th:each="line : ${order.items}">
+                <td th:text="${line.menuItemName}">Latte</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.price, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+                <td th:text="${line.quantity}">1</td>
+                <td th:text="'$' + ${#numbers.formatDecimal(line.subtotal, 1, 'NONE', 2, 'POINT')}">$5.00</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="total" th:text="'Total: $' + ${#numbers.formatDecimal(order.total, 1, 'NONE', 2, 'POINT')}">Total</p>
+    </div>
+
+    <!-- only the allowed next statuses are shown (business rule in OrderStatus) -->
+    <div class="card" th:unless="${#lists.isEmpty(order.status.nextStatuses())}">
+        <h2>Change status</h2>
+        <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
+            <select name="status">
+                <option th:each="s : ${order.status.nextStatuses()}" th:value="${s}" th:text="${s}">PREPARING</option>
+            </select>
+            <p><button type="submit">Update status</button></p>
+        </form>
+    </div>
+    <p class="muted" th:if="${#lists.isEmpty(order.status.nextStatuses())}">
+        This order is finished, its status cannot be changed.
+    </p>
+
+    <a class="btn secondary" th:href="@{/admin/orders}">Back to orders</a>
+</main>
+</body>
+</html>
